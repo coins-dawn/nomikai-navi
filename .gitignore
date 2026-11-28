@@ -3,3 +3,4 @@ data/osm/
 __pycache__/
 *.pyc
 .env
+docs/

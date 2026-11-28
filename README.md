@@ -31,7 +31,14 @@ python3 scripts/verify_static.py --compare   # 静的版とサーバ版の答え
 python3 scripts/shot.py dark          # 画面キャプチャ
 ```
 
-公開の手順と注意は [docs/deploy-github-pages.md](docs/deploy-github-pages.md)。
+## 公開（GitHub Pages）
+
+`.github/workflows/pages.yml` が main への push で `site/` を GitHub Pages に出す
+（Settings → Pages → Source を「GitHub Actions」にしておく）。
+
+- ブランチは `main` にする。`github-pages` 環境の保護で、`master` からはデプロイできない
+- `site/` は作り直す前に消す（`rm -rf site`）。`site/` は git にコミットする
+- 公開前に `data/site.json` の問い合わせ先（`contact_url`）と取得日（`acquired`）を確かめる
 
 ## データと出典
 
