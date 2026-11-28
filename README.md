@@ -1,6 +1,4 @@
-# nomikai-navi（どこで飲む？ナビ）
-
-複数人の集合駅をさがす Web アプリ。鉄道・バスの時刻表と地図を使う。
+# nomikai-navi
 
 ## 作り
 
@@ -28,7 +26,7 @@ python3 scripts/build_static.py       # site/ を作る（CPU 2 コアで約 30 
 python3 scripts/build_back.py         # 帰りの所要時間だけ足し直す（build_static.py にも含まれる。約 20 秒）
 python3 scripts/build_paths.py        # 行き・帰りの経路だけ作り直す（build_static.py にも含まれる。約 2 分）
 python3 scripts/fetch_fares.py        # 駅間運賃を data/raw/ に取得（配らない）
-python3 scripts/build_fares.py        # site/data/fare.json（運賃の段・駅間の長さ・通勤経路用の路線網）
+python3 scripts/build_fares.py        # site/data/fare.json（運賃の段・駅間の長さ・路線網）
 python3 scripts/verify_static.py --compare   # 静的版とサーバ版の答えを突き合わせる
 python3 scripts/shot.py dark          # 画面キャプチャ
 ```
@@ -62,15 +60,3 @@ python3 scripts/shot.py dark          # 画面キャプチャ
   OSM から測った駅間の線路の長さ、駅間の所要時間の中央値（発車時刻は入れない）だけ。
 - 画面には、公共交通オープンデータセンター提供である旨・正確性を保証しない旨・問い合わせ先・
   静的データの取得日を出している（開発者ガイドライン 3.1）。表示内容は `data/site.json`。
-
-## 分かっている制約
-
-- 東急・西武・京急・小田急は列車時刻表が提供されていないため、ネットワークに入っていない。
-- 乗換は一律 5 分。直通運転も乗換として扱っている。
-- 経路は鉄道のみ（路線バスは扱わない）。
-- 線路の線形は 1,109 駅間のうち 860 で引けている。残りは駅間を直線で結んでいる。
-- 平日ダイヤのみ。集合時刻は 19:00 固定。帰りの所要時間は 21:30 発で計算している。
-- 帰りの所要時間は飲み屋 10 軒以上の駅についてだけ計算している。
-- 運賃は概算。線路の長さに距離帯の運賃を当てるので、段の境目の近くで 1 段ずれることがある。
-  特定区間運賃・乗継割引（メトロ⇔都営を除く）・加算運賃・定期の経路の特例は入れていない。
-  定期の区間は自宅〜会社の最速経路とみなしている。
